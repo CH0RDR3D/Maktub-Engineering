@@ -142,8 +142,6 @@ export default function GreenSolutionsCarousel() {
           <div className="space-y-3">
             <div className="flex items-center space-x-3 text-xs uppercase tracking-[0.25em] font-mono text-[#141c18]/70 dark:text-white/70">
               <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse" />
-              <span>[ 02 / FLEET CAROUSEL ]</span>
-              <span>&bull;</span>
               <span>CLEAN ENERGY ASSET SPECTRUM</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light uppercase tracking-tight text-[#141c18] dark:text-white font-editorial-display">

@@ -1,1 +1,14 @@
-{}
+{
+  "[project]/components/QuoteBuilder.js [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/components/QuoteBuilder.js [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_151qx3u._.js"
+    ]
+  },
+  "[project]/components/GreenEnergyClientHub.js [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/components/GreenEnergyClientHub.js [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/components_1xfd9gq._.js"
+    ]
+  }
+}

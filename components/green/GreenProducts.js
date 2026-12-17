@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import MediaFrame from '../MediaFrame';
 import { GREEN_ENERGY_SOLUTIONS, getSolutionImage } from '../../lib/greenEnergyData';
 
 const categories = [
@@ -36,7 +36,7 @@ export default function GreenProducts() {
   return (
     <section
       id="green-solutions-catalog"
-      className="py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-[#141c18]/15 dark:border-white/10"
+      className="py-16 sm:py-20 lg:py-24 px-6 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-[#141c18]/15 dark:border-white/10"
     >
       {/* Header */}
       <motion.div
@@ -47,12 +47,9 @@ export default function GreenProducts() {
         className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-8"
       >
         <div className="space-y-3">
-          <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#141c18]/50 dark:text-white/40">
-            [ 04 / SOLUTIONS ] · TURNKEY ENERGY ASSETS
-          </span>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light uppercase tracking-tight text-[#141c18] dark:text-white font-editorial-display">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#141c18] dark:text-white font-heading">
             Featured{' '}
-            <span className="italic font-editorial-heading text-[#059669] dark:text-emerald-400">
+            <span className="italic font-light font-editorial-heading text-[#d4891a] dark:text-[#fbbf24]">
               Solutions
             </span>
           </h2>
@@ -61,19 +58,17 @@ export default function GreenProducts() {
         {/* Filter tabs */}
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => (
-            <motion.button
+            <button
               key={cat.id}
               type="button"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 text-[11px] uppercase font-mono tracking-[0.18em] transition-all duration-200 border ${activeCategory === cat.id
-                ? 'bg-[#141c18] dark:bg-white text-white dark:text-[#0d1410] border-[#141c18] dark:border-white font-bold shadow-sm'
-                : 'bg-transparent text-[#141c18]/80 dark:text-white/80 border-[#141c18]/20 dark:border-white/20 hover:border-[#059669] dark:hover:border-emerald-400 hover:text-[#059669] dark:hover:text-emerald-400 font-medium'
+              className={`min-h-[44px] px-4 py-2 text-xs uppercase font-mono tracking-[0.14em] transition-all duration-200 border rounded-sm ${activeCategory === cat.id
+                ? 'bg-[#f5a623] text-[#0f172a] border-[#f5a623] font-bold shadow-sm'
+                : 'bg-transparent text-[#141c18]/85 dark:text-white/85 border-[#141c18]/20 dark:border-white/20 hover:border-[#f5a623] font-medium'
                 }`}
             >
               {cat.label}
-            </motion.button>
+            </button>
           ))}
         </div>
       </motion.div>
@@ -95,54 +90,39 @@ export default function GreenProducts() {
               layout
               className="group flex flex-col border border-[#141c18]/10 dark:border-white/10 bg-[#faf9f5] dark:bg-[#0d1410] hover:border-[#059669]/25 dark:hover:border-emerald-500/25 transition-all duration-400 hover:-translate-y-1"
             >
-              {/* Image */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
-                <Image
+              {/* Image with unified bottom-aligned Inspect Specs bar */}
+              <Link href={`/green-energy/${item.slug}`} className="block">
+                <MediaFrame
                   src={getSolutionImage(item)}
                   alt={`${item.title} — Maktub Green Energy`}
-                  fill
+                  ratio="4:3"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                  unoptimized
+                  badge={item.badge}
+                  caption="Inspect Specs →"
+                  captionSub={item.scale || 'Turnkey Solution'}
+                  className="rounded-none border-0"
                 />
-                {/* Badge */}
-                <div className="absolute top-3 left-3 z-10">
-                  <span className="inline-block px-2.5 py-1 text-[9px] font-mono uppercase tracking-[0.2em] bg-white/90 dark:bg-[#0d1410]/90 text-[#141c18] dark:text-white backdrop-blur-sm border border-[#141c18]/10 dark:border-white/10">
-                    {item.badge}
-                  </span>
-                </div>
-
-                {/* Hover CTA */}
-                <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-20">
-                  <Link
-                    href={`/green-energy/${item.slug}`}
-                    className="w-full py-3 bg-[#141c18]/95 dark:bg-white/95 hover:bg-[#059669] dark:hover:bg-emerald-400 text-white dark:text-[#0d1410] text-[11px] font-mono uppercase tracking-[0.25em] transition-colors flex items-center justify-center gap-2 shadow-lg"
-                  >
-                    <span>Inspect Specs</span>
-                    <span>→</span>
-                  </Link>
-                </div>
-              </div>
+              </Link>
 
               {/* Content */}
               <div className="flex flex-col flex-1 p-5 space-y-3">
-                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em]">
-                  <span className="text-[#141c18]/70 dark:text-white/65 truncate max-w-[65%] font-medium">{item.scale || '—'}</span>
-                  <span className="text-[#059669] dark:text-emerald-400 font-bold">#{String(item.num).padStart(2, '0')}</span>
+                <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em]">
+                  <span className="text-[#141c18]/75 dark:text-white/75 truncate max-w-[65%] font-medium">{item.scale || '—'}</span>
+                  <span className="text-[#d4891a] dark:text-[#fbbf24] font-bold">#{String(item.num).padStart(2, '0')}</span>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-light uppercase tracking-tight text-[#141c18] dark:text-white group-hover:text-[#059669] dark:group-hover:text-emerald-400 transition-colors duration-200 font-editorial-display leading-tight">
+                <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-[#141c18] dark:text-white group-hover:text-[#d4891a] dark:group-hover:text-[#fbbf24] transition-colors duration-200 font-heading leading-tight">
                   {item.shortTitle || item.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#141c18]/80 dark:text-white/75 line-clamp-2 font-light leading-relaxed">
+                <p className="text-sm text-[#141c18]/80 dark:text-white/80 line-clamp-2 leading-relaxed">
                   {item.tagline}
                 </p>
 
-                <div className="pt-2 border-t border-[#141c18]/8 dark:border-white/8">
+                <div className="pt-2 border-t border-[#141c18]/10 dark:border-white/10">
                   <Link
                     href={`/green-energy/${item.slug}`}
-                    className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#059669] dark:text-emerald-400 inline-flex items-center gap-1.5 hover:gap-3 transition-all duration-200"
+                    className="text-xs font-mono uppercase tracking-[0.16em] text-[#d4891a] dark:text-[#fbbf24] inline-flex items-center gap-1.5 hover:gap-3 transition-all duration-200"
                   >
                     <span>Detailed Overview</span>
                     <span>→</span>

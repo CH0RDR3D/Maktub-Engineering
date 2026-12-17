@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { navItems } from '../lib/navigation';
+import { SITE_FACTS } from '../lib/siteFacts';
 
 export default function Footer() {
   const pathname = usePathname();
@@ -21,9 +22,6 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-[#141c18]/15 dark:border-white/15">
           {/* Col 1: Brand & Mission */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="text-xs font-mono uppercase tracking-[0.25em] text-[#059669] dark:text-[#34d399]">
-              [ 01 / PROFILE ]
-            </div>
             <div className="flex items-center space-x-3">
               <Image
                 src="/images/maktub-logo.png"
@@ -36,7 +34,7 @@ export default function Footer() {
                 <div className="text-lg font-bold uppercase tracking-tight font-editorial-display leading-tight">
                   Maktub Engineering
                 </div>
-                <div className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#141c18]/60 dark:text-white/60">
+                <div className="text-xs uppercase font-mono tracking-[0.14em] text-[#141c18]/70 dark:text-white/70">
                   &amp; General Supply Limited
                 </div>
               </div>
@@ -45,27 +43,24 @@ export default function Footer() {
               Empowering your vision by helping you to build stronger structures. Proudly Zambian-owned, delivering civil engineering excellence, heavy equipment, and dependable general supplies nationwide since January 2020.
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
-              <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.18em] border border-[#141c18]/20 dark:border-white/20">
-                PACRA 120200000224
+              <span className="px-2.5 py-1 text-xs font-mono uppercase tracking-[0.12em] border border-[#141c18]/20 dark:border-white/20">
+                PACRA {SITE_FACTS.registrations.pacra.code}
               </span>
-              <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.18em] border border-[#141c18]/20 dark:border-white/20">
-                EIZ Class C2
+              <span className="px-2.5 py-1 text-xs font-mono uppercase tracking-[0.12em] border border-[#141c18]/20 dark:border-white/20">
+                {SITE_FACTS.registrations.eiz.label}
               </span>
-              <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.18em] border border-[#141c18]/20 dark:border-white/20">
-                NCC Grade 5
+              <span className="px-2.5 py-1 text-xs font-mono uppercase tracking-[0.12em] border border-[#141c18]/20 dark:border-white/20">
+                {SITE_FACTS.registrations.ncc.label}
               </span>
-              <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.18em] border border-[#141c18]/20 dark:border-white/20">
-                ZPPA Approved
+              <span className="px-2.5 py-1 text-xs font-mono uppercase tracking-[0.12em] border border-[#141c18]/20 dark:border-white/20">
+                {SITE_FACTS.registrations.zppa.label}
               </span>
             </div>
           </div>
 
           {/* Col 2: Navigation Links */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-[0.25em] text-[#141c18]/50 dark:text-white/50">
-              [ 02 / NAVIGATION ]
-            </div>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#141c18]/70 dark:text-white/70 font-light">
+            <ul className="space-y-2.5 text-sm text-[#141c18]/80 dark:text-white/80">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -81,10 +76,7 @@ export default function Footer() {
 
           {/* Col 3: Services & Solutions */}
           <div className="lg:col-span-3 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-[0.25em] text-[#141c18]/50 dark:text-white/50">
-              [ 03 / EXPERTISE ]
-            </div>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#141c18]/70 dark:text-white/70 font-light">
+            <ul className="space-y-2.5 text-sm text-[#141c18]/80 dark:text-white/80">
               <li>
                 <Link
                   href="/services#services-section-civil"
@@ -130,33 +122,30 @@ export default function Footer() {
 
           {/* Col 4: Contact & Locations */}
           <div className="lg:col-span-3 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-[0.25em] text-[#141c18]/50 dark:text-white/50">
-              [ 04 / LOCATIONS ]
-            </div>
-            <div className="space-y-3 text-xs font-light text-[#141c18]/80 dark:text-white/80">
+            <div className="space-y-3 text-sm text-[#141c18]/85 dark:text-white/85">
               <div>
-                <span className="font-mono uppercase tracking-wider block text-[10px] text-[#059669] dark:text-[#34d399]">
-                  Lusaka Head Office
+                <span className="font-mono uppercase tracking-wider block text-xs text-[#d4891a] dark:text-[#fbbf24]">
+                  {SITE_FACTS.branches[0].shortTitle}
                 </span>
-                <p>Woodgate House ZSIC, Floor 6, Room 1, Cairo Road, Lusaka</p>
+                <p>{SITE_FACTS.branches[0].shortAddress}</p>
               </div>
 
               <div>
-                <span className="font-mono uppercase tracking-wider block text-[10px] text-[#059669] dark:text-[#34d399]">
-                  Muchinga Provincial Branch
+                <span className="font-mono uppercase tracking-wider block text-xs text-[#d4891a] dark:text-[#fbbf24]">
+                  {SITE_FACTS.branches[1].shortTitle}
                 </span>
-                <p>Chalabesa Kanchibiya Area, Muchinga Province</p>
+                <p>{SITE_FACTS.branches[1].shortAddress}</p>
               </div>
 
-              <div className="pt-2 font-mono uppercase text-[11px] space-y-1">
+              <div className="pt-2 font-mono uppercase text-xs space-y-1">
                 <div>
-                  <a href="tel:+260978294747" className="hover:underline">
-                    +260 978 294 747
+                  <a href={`tel:${SITE_FACTS.contact.primaryPhone}`} className="hover:underline">
+                    {SITE_FACTS.contact.primaryPhoneFormatted}
                   </a>
                 </div>
                 <div>
-                  <a href="mailto:info@maktubengineering.com" className="hover:underline">
-                    info@maktubengineering.com
+                  <a href={`mailto:${SITE_FACTS.contact.email}`} className="hover:underline">
+                    {SITE_FACTS.contact.email}
                   </a>
                 </div>
               </div>
@@ -165,13 +154,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal Bar & Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-[#141c18]/60 dark:text-white/60 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-[#141c18]/70 dark:text-white/70 gap-4">
           <div className="flex items-center space-x-4">
             <span>&copy; {currentYear} Maktub Engineering. All rights reserved.</span>
           </div>
 
           <div className="flex items-center space-x-6">
-            <span>TPIN: 2558884909</span>
+            <span>{SITE_FACTS.registrations.zra.label}</span>
             <span>Lusaka, Zambia</span>
             <button
               type="button"

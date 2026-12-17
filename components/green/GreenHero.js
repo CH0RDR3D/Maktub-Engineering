@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
@@ -162,7 +162,7 @@ export default function GreenHero() {
   return (
     <section
       ref={containerRef}
-      className="sticky top-0 w-full h-[100svh] min-h-[660px] flex flex-col justify-end overflow-hidden bg-[#060a08] z-0"
+      className="relative w-full min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#0a0f0d] z-0"
       aria-label="Green Energy Hero Showcase"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -184,24 +184,23 @@ export default function GreenHero() {
             />
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#060d09] via-[#060d09]/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060d09]/70 via-[#060d09]/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060d09]/60 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(16,185,129,0.10),transparent)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f0d] via-[#0a0f0d]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0f0d]/70 via-[#0a0f0d]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f0d]/60 via-transparent to-transparent" />
       </motion.div>
 
       {/* ── MAIN CONTENT ── */}
       <motion.div
         style={{ opacity: contentOpacity, y: contentY }}
-        className="relative z-10 max-w-[1400px] mx-auto w-full px-6 sm:px-10 lg:px-14 pb-12 sm:pb-16 lg:pb-20 pt-28 pointer-events-auto"
+        className="relative z-10 max-w-[1400px] mx-auto w-full px-6 sm:px-10 lg:px-14 pb-20 sm:pb-24 lg:pb-28 pt-28 pointer-events-auto"
       >
         {/* Eyebrow badge */}
         <div
           key={`badge-${step}`}
           className={`gh-badge-wrap gh-anim-item gh-anim-badge${isExitingText ? ' gh-exiting' : ''}`}
         >
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.22em] bg-emerald-950/70 text-emerald-300 border border-emerald-500/35 backdrop-blur-md font-medium mb-6">
-            <i className="ti ti-bolt text-xs text-emerald-400" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 text-xs font-mono uppercase tracking-[0.16em] bg-[#141c18]/85 text-[#fbbf24] border border-white/20 backdrop-blur-md font-medium mb-6">
+            <i className="ti ti-bolt text-xs text-[#34d399]" aria-hidden="true" />
             <span>{activeSlide.badge}</span>
           </div>
         </div>
@@ -213,10 +212,10 @@ export default function GreenHero() {
         >
           {/* Heading block */}
           <div className="gh-heading-block gh-anim-item gh-anim-heading">
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[6rem] font-light tracking-[-0.035em] text-white leading-[0.95] uppercase font-editorial-display mb-5">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] xl:text-[5.5rem] font-bold tracking-[-0.03em] text-white leading-[0.96] uppercase font-heading mb-5">
               {activeSlide.titleLine1}{' '}
               <br />
-              <span className="italic font-light font-editorial-heading text-emerald-400">
+              <span className="italic font-light font-editorial-heading text-[#fbbf24]">
                 {activeSlide.titleAccent}
               </span>{' '}
               <br className="hidden sm:inline" />
@@ -224,13 +223,13 @@ export default function GreenHero() {
             </h1>
 
             {/* Live telemetry strip */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-mono uppercase tracking-wider text-white/75 border-t border-white/15 pt-4 max-w-2xl gh-anim-item">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-wider text-white/80 border-t border-white/15 pt-4 max-w-2xl gh-anim-item">
               {activeSlide.telemetry.map((t, i) => (
                 <div key={i} className="flex items-center gap-2">
                   {t.dot ? (
-                    <span className={`w-1.5 h-1.5 rounded-full ${t.color} animate-ping`} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" />
                   ) : (
-                    <span className="text-emerald-400">•</span>
+                    <span className="text-[#fbbf24]">•</span>
                   )}
                   <span>
                     {t.label}: <strong className="text-white font-semibold">{t.value}</strong>
@@ -242,7 +241,7 @@ export default function GreenHero() {
 
           {/* Action block — opposite side */}
           <div className="gh-action-block gh-anim-item gh-anim-actions">
-            <p className="text-sm sm:text-base leading-relaxed text-white/85 font-light mb-6">
+            <p className="text-base leading-relaxed text-white/85 font-normal mb-6">
               {activeSlide.description}
             </p>
             <div className="gh-cta-group">
@@ -250,7 +249,7 @@ export default function GreenHero() {
                 href="#green-solutions-catalog"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group inline-flex items-center justify-between px-7 py-4 bg-emerald-400 hover:bg-emerald-300 text-[#060d09] text-xs uppercase tracking-[0.25em] font-bold transition-all duration-300 shadow-lg"
+                className="group inline-flex items-center justify-between px-7 py-4 bg-[#f5a623] hover:bg-[#fbbf24] text-[#0f172a] text-xs uppercase tracking-[0.2em] font-bold transition-all duration-300 shadow-lg rounded-sm"
               >
                 <span>Explore Solutions</span>
                 <i className="ti ti-arrow-right text-sm ml-3 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />

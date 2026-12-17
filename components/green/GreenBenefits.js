@@ -79,7 +79,7 @@ export default function GreenBenefits() {
   return (
     <section
       id="benefits"
-      className="py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-[#141c18]/15 dark:border-white/10"
+      className="py-16 sm:py-20 lg:py-24 px-6 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-[#141c18]/15 dark:border-white/10"
     >
       {/* Header */}
       <motion.div
@@ -90,9 +90,6 @@ export default function GreenBenefits() {
         className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6"
       >
         <div className="space-y-3">
-          <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#141c18]/50 dark:text-white/40">
-            [ 06 / STANDARDS ] · THE MAKTUB ASSURANCE
-          </span>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light uppercase tracking-tight text-[#141c18] dark:text-white font-editorial-display">
             The Maktub Energy{' '}
             <span className="italic font-editorial-heading text-[#059669] dark:text-emerald-400">

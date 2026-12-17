@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { navItems } from '../lib/navigation';
+import { SITE_FACTS } from '../lib/siteFacts';
+import { openQuoteModal } from './QuoteModalHost';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -60,11 +62,17 @@ export default function Navbar() {
     return pathname.startsWith(href);
   };
 
+  const hasDarkHero = pathname === '/' || pathname === '/green-energy';
+
   return (
-    <header className={`site-header-wrap ${scrolled ? 'is-scrolled' : ''}`}>
+    <header
+      className={`site-header-wrap ${scrolled ? 'is-scrolled' : ''} ${
+        hasDarkHero && !scrolled ? 'is-over-dark-hero' : ''
+      }`.trim()}
+    >
       <nav id="navbar" className="navbar" aria-label="Main Navigation">
         <div className="nav-inner">
-          <Link href="/" className="nav-logo" aria-label="Maktub Engineering Home">
+          <Link href="/" className="nav-logo">
             <div className="nav-logo-icon">
               <Image
                 src="/images/maktub-logo.png"
@@ -96,10 +104,14 @@ export default function Navbar() {
 
           {/* Actions: Quote CTA & Mobile Menu */}
           <div className="nav-actions">
-            <Link href="/contact" className="nav-cta-btn">
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="nav-cta-btn"
+            >
               <span>Get a Quote</span>
               <i className="ti ti-arrow-right" aria-hidden="true" />
-            </Link>
+            </button>
 
             {/* Mobile Hamburger Button */}
             <button
@@ -167,19 +179,26 @@ export default function Navbar() {
         </div>
 
         <div className="mobile-menu-footer">
-          <Link
-            href="/contact"
-            className="mobile-cta-btn"
-            onClick={() => setMenuOpen(false)}
+          <button
+            type="button"
+            className="mobile-cta-btn w-full"
+            onClick={() => {
+              setMenuOpen(false);
+              openQuoteModal();
+            }}
           >
-            <i className="ti ti-mail" aria-hidden="true" /> Get In Touch
-          </Link>
+            <i className="ti ti-file-text" aria-hidden="true" /> Get a Quote
+          </button>
           <div className="mobile-contact-quick">
-            <a href="tel:+260978294747">
-              <i className="ti ti-phone" aria-hidden="true" /> +260 978 294 747
+            <a href={`tel:${SITE_FACTS.contact.primaryPhone}`}>
+              <i className="ti ti-phone" aria-hidden="true" /> {SITE_FACTS.contact.primaryPhoneFormatted}
             </a>
-            <a href="mailto:info@maktubengineering.com">
-              <i className="ti ti-mail" aria-hidden="true" /> info@maktubengineering.com
+            <a
+              href={SITE_FACTS.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i className="ti ti-brand-whatsapp" aria-hidden="true" /> WhatsApp Us
             </a>
           </div>
         </div>

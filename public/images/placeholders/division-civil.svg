@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg-civil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141C18"/>
+      <stop offset="55%" stop-color="#1B2A22"/>
+      <stop offset="100%" stop-color="#D4891A" stop-opacity="0.72"/>
+    </linearGradient>
+    <pattern id="grid-civil" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F5A623" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg-civil)"/>
+  <rect width="1200" height="800" fill="url(#grid-civil)"/>
+  <circle cx="960" cy="180" r="240" fill="#F5A623" fill-opacity="0.14"/>
+  <path d="M0 640 L420 420 L780 540 L1200 320 L1200 800 L0 800 Z" fill="#0A0F0D" fill-opacity="0.45"/>
+</svg>

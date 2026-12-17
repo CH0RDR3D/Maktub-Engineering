@@ -40,8 +40,6 @@ export default function GreenShowcaseBanner() {
           transition={{ duration: 0.6 }}
           className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] font-mono text-emerald-400"
         >
-          <span>[ 05 / MISSION ]</span>
-          <span>·</span>
           <span>The Maktub Energy Thesis</span>
         </motion.div>
 

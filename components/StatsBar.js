@@ -1,10 +1,8 @@
+import { getSiteStats } from '../lib/siteFacts';
+import Counter from './Counter';
+
 export default function StatsBar({
-  items = [
-    { target: 5, suffix: '+', label: 'Years in Business', icon: 'ti ti-calendar' },
-    { target: 3, suffix: '', label: 'Service Divisions', icon: 'ti ti-tool' },
-    { target: 8, suffix: '+', label: 'Accreditations & Licenses', icon: 'ti ti-certificate' },
-    { target: 2, suffix: '', label: 'Provincial Branches', icon: 'ti ti-map-pin' }
-  ],
+  items = getSiteStats(),
   id = 'stats-overview',
   className = ''
 }) {
@@ -18,18 +16,19 @@ export default function StatsBar({
               className={`flex flex-col justify-between pt-6 sm:pt-0 sm:px-6 first:pl-0 last:pr-0 reveal`}
               style={{ transitionDelay: `${index * 80}ms` }}
             >
-              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-[#141c18]/50 dark:text-white/50 mb-3">
+              {/* <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-[#141c18]/50 dark:text-white/50 mb-3">
                 <span>[ 0{index + 1} ]</span>
                 <i className={`${item.icon} text-[#059669] dark:text-[#34d399]`} aria-hidden="true" />
-              </div>
+              </div> */}
 
               <div
                 className="text-4xl sm:text-5xl lg:text-6xl font-light text-[#141c18] dark:text-white font-editorial-display leading-tight my-1"
-                data-target={item.target}
-                data-suffix={item.suffix || ''}
-                data-prefix={item.prefix || ''}
               >
-                {item.target}{item.suffix}
+                <Counter
+                  target={item.target}
+                  suffix={item.suffix || ''}
+                  prefix={item.prefix || ''}
+                />
               </div>
 
               <div className="text-xs font-mono uppercase tracking-[0.18em] text-[#141c18]/70 dark:text-white/70 mt-1">

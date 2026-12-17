@@ -1,4 +1,10 @@
 import Link from 'next/link';
+import SectionBackdrop from '../../components/SectionBackdrop';
+import CoverageMap from '../../components/CoverageMap';
+import SelectedProjects from '../../components/SelectedProjects';
+import MediaFrame from '../../components/MediaFrame';
+import SunriseBackdrop from '../../components/SunriseBackdrop';
+import { SITE_FACTS } from '../../lib/siteFacts';
 import Image from 'next/image';
 
 export const metadata = {
@@ -9,16 +15,16 @@ export const metadata = {
 
 const TIMELINE_EVENTS = [
   {
-    year: 'January 2020',
+    year: SITE_FACTS.incorporationShort,
     dot: '2020',
     title: 'Company Incorporated',
-    desc: 'Maktub Engineering & General Supply Limited was incorporated as a Company Limited by Shares under the Companies Act of Zambia (Reg No. 120200000224).'
+    desc: `Maktub Engineering & General Supply Limited was incorporated as a Company Limited by Shares under the Companies Act of Zambia (Reg No. ${SITE_FACTS.registrations.pacra.code}).`
   },
   {
     year: 'February 2020',
     dot: '2020',
     title: 'ZRA Tax Registration',
-    desc: 'Registered with the Zambia Revenue Authority (TPIN: 2558884909) and commenced statutory turnover tax and corporate compliance obligations.'
+    desc: `Registered with the Zambia Revenue Authority (${SITE_FACTS.registrations.zra.label}) and commenced statutory turnover tax and corporate compliance obligations.`
   },
   {
     year: 'December 2022',
@@ -30,7 +36,7 @@ const TIMELINE_EVENTS = [
     year: 'January 2025',
     dot: '2025',
     title: 'Ministry of Defence Approved Vendor',
-    desc: 'Renewed high-security clearance to conduct engineering and supply contracts with the Zambia Ministry of Defence (VIN: MOD/VIN/1238/23).'
+    desc: `Renewed high-security clearance to conduct engineering and supply contracts with the Zambia Ministry of Defence (VIN: ${SITE_FACTS.registrations.mod.vin}).`
   },
   {
     year: '2026',
@@ -48,7 +54,7 @@ const LEADERS = [
     bio: 'Clive leads Maktub with over 10 years of experience in civil engineering and strategic procurement, driving the company’s commitment to engineering excellence and sustainable infrastructure across Zambia.',
     linkedin: 'https://linkedin.com/in/clive-muyunda',
     twitter: 'https://twitter.com/clive_muyunda',
-    email: 'mailto:muyundaclive8@gmail.com'
+    email: `mailto:${SITE_FACTS.contact.email}`
   },
   {
     name: 'Sydney Bwalya',
@@ -57,7 +63,7 @@ const LEADERS = [
     bio: 'Sydney oversees the firm’s diverse supply chain and project execution, ensuring that every delivery — from structural construction materials to institutional office equipment — meets Maktub’s rigorous standards.',
     linkedin: 'https://linkedin.com/in/cydney-bwalya',
     twitter: 'https://twitter.com/cydney_bwalya',
-    email: 'mailto:info@maktubengineering.com'
+    email: `mailto:${SITE_FACTS.contact.email}`
   }
 ];
 
@@ -65,12 +71,13 @@ export default function AboutPage() {
   return (
     <div className="about-page-container">
       {/* 1. PAGE HEADER */}
-      <section className="page-hero-header">
-        <div className="page-hero-bg" aria-hidden="true" />
-        <div className="section-inner page-hero-inner">
-          <div className="page-hero-badge reveal">
-            <span className="font-mono">[ about MAKTUB Engineering ]</span>
-          </div>
+      <section className="page-hero-header overflow-hidden border-b border-[#141c18]/15 dark:border-white/15">
+        <Image src="/resources/aboutus2.jpg" alt="Maktub Engineering & General Supply Limited" fill className="object-cover" />
+        <SunriseBackdrop variant='steel' fade='right' />
+        <div className="relative z-10 section-inner page-hero-inner">
+          {/* <div className="page-hero-badge reveal">
+            <span className="font-mono">[ about US ]</span>
+          </div> */}
           <h1 className="page-hero-title reveal">
             Building <span>Stronger Structures</span>, Empowering Zambian Growth
           </h1>
@@ -89,11 +96,11 @@ export default function AboutPage() {
                 <div className="about-visual-inner">
                   <div className="about-big-mark">M</div>
                   <div className="about-pill-tag">[ EST. JAN 2020 / ZAMBIA ]</div>
-                  <h3 className="about-visual-heading">
+                  <div className="about-visual-heading">
                     Civil Construction <br />
                     Equipment &amp; Supplies <br />
                     Green Solutions
-                  </h3>
+                  </div>
                   <div className="about-visual-location">
                     <i className="ti ti-map-pin" aria-hidden="true" /> Lusaka &amp; Muchinga, Zambia
                   </div>
@@ -102,9 +109,6 @@ export default function AboutPage() {
             </div>
 
             <div className="col-content reveal-right">
-              <span className="section-badge">
-                [ 02 / CORPORATE OVERVIEW ]
-              </span>
               <h2 className="section-title">
                 A <span>Zambian-Owned</span> Partner Built on Reliability
               </h2>
@@ -122,7 +126,6 @@ export default function AboutPage() {
                     <i className="ti ti-rocket" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 mb-1">[ 01 / MISSION ]</div>
                     <h3 className="mv-card-title">Our Mission</h3>
                     <p className="mv-card-text">
                       To be a premier, dependable partner in construction, engineering, and supply industries by delivering high-caliber services tailored to client requirements.
@@ -135,7 +138,6 @@ export default function AboutPage() {
                     <i className="ti ti-eye" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-amber-500/80 mb-1">[ 02 / VISION ]</div>
                     <h3 className="mv-card-title">Our Vision</h3>
                     <p className="mv-card-text">
                       To be a leading provider of construction, engineering innovations, and general supplies throughout Southern Africa.
@@ -152,9 +154,6 @@ export default function AboutPage() {
       <section className="section-padding section-alt-bg">
         <div className="section-inner">
           <div className="section-header-center reveal">
-            <span className="section-badge">
-              [ 03 / PRINCIPLES &amp; GOVERNANCE ]
-            </span>
             <h2 className="section-title">
               Values That <span>Define Us</span>
             </h2>
@@ -222,10 +221,8 @@ export default function AboutPage() {
       {/* 4. COMPANY TIMELINE */}
       <section className="section-padding">
         <div className="section-inner">
+          <SunriseBackdrop variant="steel" fade="right" />
           <div className="section-header-center reveal">
-            <span className="section-badge">
-              [ 04 / MILESTONES &amp; ACCREDITATION ]
-            </span>
             <h2 className="section-title">
               Our <span>Journey</span>
             </h2>
@@ -256,7 +253,7 @@ export default function AboutPage() {
       </section>
 
       {/* 5. LEADERSHIP TEAM */}
-      <section className="section-padding section-alt-bg">
+      {/* <section className="section-padding section-alt-bg">
         <div className="section-inner">
           <div className="section-header-center reveal">
             <span className="section-badge">
@@ -273,21 +270,18 @@ export default function AboutPage() {
           <div className="leaders-grid">
             {LEADERS.map((leader, idx) => (
               <div key={idx} className="leader-card reveal">
-                <div className="leader-photo-wrap">
-                  <Image
+                <div className="w-[120px] shrink-0">
+                  <MediaFrame
                     src={leader.img}
-                    alt={leader.name}
-                    width={120}
-                    height={120}
-                    className="leader-photo"
+                    alt={`${leader.name}, ${leader.role}`}
+                    ratio="1:1"
+                    objectPosition="top center"
+                    sizes="120px"
                   />
-                  <div className="leader-badge-icon">
-                    <i className="ti ti-briefcase" aria-hidden="true" />
-                  </div>
                 </div>
 
                 <div className="leader-info">
-                  <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 mb-1">[ EXEC 0{idx + 1} ]</div>
+                  <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#141c18]/65 dark:text-white/65 mb-1">[ EXEC 0{idx + 1} ]</div>
                   <h3 className="leader-name">{leader.name}</h3>
                   <div className="leader-role">{leader.role}</div>
                   <p className="leader-bio">{leader.bio}</p>
@@ -324,28 +318,58 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
+      </section> */}
+
+      {/* 5b. COVERAGE MAP */}
+      <section className="relative overflow-hidden section-padding border-t border-[#141c18]/15 dark:border-white/15">
+        <SunriseBackdrop variant="embers" />
+        <div className="relative z-10 section-inner">
+          <div className="section-header-center reveal">
+            <h2 className="section-title">
+              Provincial <span>Coverage &amp; Branches</span>
+            </h2>
+            <p className="section-subtitle">
+              Headquartered in Lusaka with a regional branch in Muchinga Province and nationwide delivery across all 10 provinces.
+            </p>
+          </div>
+          <CoverageMap />
+        </div>
       </section>
 
-      {/* 6. CTA */}
-      <section className="section-padding">
+      {/* 5c. SELECTED PROJECTS (PLACEHOLDERS) */}
+      {/* <section className="section-padding border-t border-[#141c18]/15 dark:border-white/15 bg-[#f3f1ea]/50 dark:bg-[#0f1613]/50">
         <div className="section-inner">
-          <div className="cta-banner-box reveal">
-            <div className="cta-banner-glow" aria-hidden="true" />
-            <div className="cta-banner-text">
-              <span className="section-badge light">[ 06 / COLLABORATION ]</span>
-              <h2 className="cta-banner-title">
-                Ready to Partner with a <span>Certified Leader?</span>
+          <div className="section-header-center reveal">
+            <span className="section-badge">[ 05b / SELECTED PROJECTS ]</span>
+            <h2 className="section-title">
+              Project <span>Showcase Slots</span>
+            </h2>
+            <p className="section-subtitle">
+              Placeholder slots aligned with our active divisions, ready for verified project photography.
+            </p>
+          </div>
+          <SelectedProjects />
+        </div>
+      </section> */}
+
+      {/* 6. CTA */}
+      <section data-sticky-hide="true" className="section-padding">
+        <div className="section-inner">
+          <div className="rounded-xl bg-[#141c18] text-white border border-white/12 shadow-xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 reveal">
+            <div className="space-y-3 max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white font-heading">
+                Ready to Partner with a <span className="italic font-light font-editorial-heading text-[#fbbf24]">Certified Leader?</span>
               </h2>
-              <p className="cta-banner-sub">
+              <p className="text-base text-white/85">
                 Contact our Lusaka headquarters or Muchinga regional office to schedule a consultation.
               </p>
             </div>
-            <div className="cta-banner-buttons">
-              <Link href="/contact" className="btn-cta-primary">
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <Link href="/contact" className="maktub-btn maktub-btn-primary maktub-btn-lg">
                 <i className="ti ti-mail" aria-hidden="true" />
                 <span>Contact Leadership</span>
               </Link>
-              <Link href="/credentials" className="btn-cta-ghost">
+              <Link href="/credentials" className="maktub-btn maktub-btn-on-dark maktub-btn-lg">
                 <i className="ti ti-certificate" aria-hidden="true" />
                 <span>Review Credentials</span>
               </Link>

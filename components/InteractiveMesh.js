@@ -10,6 +10,22 @@ export default function InteractiveMesh() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    const isMobileViewport = window.innerWidth < 768;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData === true);
+    let userPaused = false;
+    try {
+      userPaused = window.localStorage.getItem('maktub_pause_animations') === '1';
+    } catch {
+      userPaused = false;
+    }
+
+    if (isMobileViewport || reducedMotion || saveData || userPaused) {
+      canvas.style.display = 'none';
+      return;
+    }
+    canvas.style.display = '';
+
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 

@@ -21,14 +21,11 @@ export default function GreenNewsletter() {
   return (
     <section
       id="energy-dispatches"
-      className="py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-[#141c18]/15 dark:border-white/10"
+      data-sticky-hide="true"
+      className="py-16 sm:py-20 lg:py-24 px-6 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-[#141c18]/15 dark:border-white/10"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-        className="relative bg-[#111915] dark:bg-[#0a0f0d] text-white overflow-hidden rounded-2xl sm:rounded-3xl border border-[#141c18]/20 dark:border-white/15 shadow-2xl"
+      <div
+        className="relative bg-[#141c18] text-white overflow-hidden rounded-2xl border border-white/15 shadow-2xl"
       >
         {/* Subtle background grid */}
         <div
@@ -47,14 +44,9 @@ export default function GreenNewsletter() {
         />
 
         <div className="relative z-10 max-w-2xl mx-auto text-center px-8 py-20 sm:py-24 space-y-7">
-          <span className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.3em] font-mono text-emerald-400 bg-emerald-500/10 px-3.5 py-1.5 border border-emerald-500/25">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            [ 07 / CORRESPONDENCE ] · Regional Energy Intelligence
-          </span>
-
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light uppercase tracking-tight text-white leading-[1.05] font-editorial-display">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.05] font-heading">
             The Zambian Clean Energy{' '}
-            <span className="italic font-editorial-heading text-emerald-400">Dispatch</span>
+            <span className="italic font-light font-editorial-heading text-[#fbbf24]">Dispatch</span>
           </h2>
 
           <p className="text-sm sm:text-base text-white/85 max-w-lg mx-auto leading-relaxed font-light">
@@ -89,30 +81,28 @@ export default function GreenNewsletter() {
                   aria-label="Email address for energy intelligence dispatches"
                   className="w-full px-5 py-3.5 bg-white/10 border border-white/25 text-white text-xs font-mono tracking-[0.12em] placeholder:text-white/60 focus:outline-none focus:border-emerald-400 focus:bg-white/15 focus:ring-1 focus:ring-emerald-400 transition-colors"
                 />
-                <motion.button
+                <button
                   type="submit"
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="px-7 py-3.5 bg-emerald-400 hover:bg-emerald-300 text-[#090d16] text-xs font-mono uppercase tracking-[0.22em] font-bold transition-colors shrink-0 shadow-md"
+                  className="px-7 py-3.5 bg-[#f5a623] hover:bg-[#fbbf24] text-[#0f172a] text-xs font-mono uppercase tracking-[0.18em] font-bold transition-colors shrink-0 shadow-md rounded-sm"
                 >
                   Subscribe
-                </motion.button>
+                </button>
               </div>
 
               {error && (
-                <p className="text-[11px] font-mono text-red-400 text-left tracking-wide">
+                <p className="text-xs font-mono text-red-300 text-left tracking-wide">
                   {error}
                 </p>
               )}
 
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-white/70">
+              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-white/75">
                 <span>Quarterly releases</span>
                 <span>Instant unsubscribe</span>
               </div>
             </form>
           )}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

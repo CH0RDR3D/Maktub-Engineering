@@ -1,394 +1,248 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import Link from 'next/link';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import Image from 'next/image';
+import { SITE_FACTS } from '../lib/siteFacts';
+import { ButtonLink } from './Button';
 
-// ── DATA DEFINITIONS ────────────────────────────────────────────────────────
-
-const HERO_IMAGES = [
-  {
-    src: '/images/hero/hero1.webp',
-    alt: 'Civil Engineering and Structural Construction in Lusaka, Zambia'
-  },
-  {
-    src: '/images/hero/hero2.webp',
-    alt: 'Heavy Plant Machinery, Earthworks, and Equipment Supply Operations'
-  },
-  {
-    src: '/images/hero/hero3.webp',
-    alt: 'Institutional and Commercial Infrastructure Development'
-  },
-  {
-    src: '/images/hero/hero4.webp',
-    alt: 'Pioneering Sustainable Engineering and Infrastructure Works'
-  }
-];
+const HERO_POSTER = {
+  src: '/images/hero/hero1.webp',
+  alt: 'Civil engineering and structural construction works by Maktub Engineering in Zambia'
+};
 
 const HERO_VIDEOS = [
-  {
-    src: '/resources/hero1.mp4',
-    poster: '/images/hero/hero1.webp',
-    title: 'Civil Construction & Earthworks'
-  },
-  {
-    src: '/resources/hero2.mp4',
-    poster: '/images/hero/hero2.webp',
-    title: 'Heavy Plant Machinery & Supply Operations'
-  },
-  {
-    src: '/resources/hero3.mp4',
-    poster: '/images/hero/hero3.webp',
-    title: 'Precision Structural Building'
-  }
+  { src: '/resources/hero1.mp4', title: 'Civil Construction & Earthworks' },
+  { src: '/resources/hero2.mp4', title: 'Heavy Plant Machinery & Supply Operations' },
+  { src: '/resources/hero3.mp4', title: 'Precision Structural Building' }
 ];
 
-const HERO_TEXTS = [
-  {
-    badge: 'Est. January 2020 · Lusaka, Zambia',
-    title: 'Empowering Your Vision By Helping You To',
-    highlight: 'Build Stronger Structures.',
-    sub: 'Integrated engineering solutions, dependable supply services, and civil construction for public and private sector clients across Zambia.',
-    chips: [
-      { icon: 'ti ti-shield-check', text: 'NCC Grade 5 Registered' },
-      { icon: 'ti ti-building', text: 'EIZ Class C2 Licensed' },
-      { icon: 'ti ti-map-pin', text: 'Nationwide Delivery' }
-    ]
-  },
-  {
-    badge: 'Zambian-Owned & Operated',
-    title: 'Delivering Reliable & High-Quality',
-    highlight: 'General Supplies Nationwide.',
-    sub: 'From high-grade construction materials to essential office IT equipment, furniture, and certified PPE supplies.',
-    chips: [
-      { icon: 'ti ti-truck-delivery', text: '10 Provincial Coverage' },
-      { icon: 'ti ti-package', text: 'Institutional Logistics' },
-      { icon: 'ti ti-certificate', text: 'CEEC Citizen Certified' }
-    ]
-  },
-  {
-    badge: 'Fully Compliant & Certified',
-    title: 'Pioneering Sustainable',
-    highlight: 'Civil Engineering & Infrastructure.',
-    sub: 'EIZ and NCC Grade 5 certified construction, road networks, earthworks, and institutional renovations built to last.',
-    chips: [
-      { icon: 'ti ti-road', text: 'Roads & Earthworks' },
-      { icon: 'ti ti-checkup-list', text: 'Rigorous QA Standards' },
-      { icon: 'ti ti-helmet', text: 'Zero Lost-Time HSE' }
-    ]
-  },
-  {
-    badge: 'Approved Defence & Public Vendor',
-    title: 'A Dependable, Forward-Thinking',
-    highlight: 'Partner For Your Next Project.',
-    sub: 'Full compliance with PACRA, ZRA, ZPPA, NAPSA, and Workers’ Compensation regulatory frameworks.',
-    chips: [
-      { icon: 'ti ti-badge-ad', text: 'Ministry Cleared Vendor' },
-      { icon: 'ti ti-file-text', text: 'ZPPA Registered' },
-      { icon: 'ti ti-clock-check', text: 'Rapid Tender Execution' }
-    ]
-  }
-];
+const PAUSE_KEY = 'maktub_pause_animations';
+const PAUSE_EVENT = 'maktub:pause-animations';
 
-// Configuration constants
-const SLIDE_DURATION = 8000; // 8 seconds visible per media asset (equal viewing time)
-const EXIT_TRANSITION_MS = 420; // Text exit slide duration before next entrance
+function subscribePause(callback) {
+  if (typeof window === 'undefined') return () => { };
+  window.addEventListener(PAUSE_EVENT, callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    window.removeEventListener(PAUSE_EVENT, callback);
+    window.removeEventListener('storage', callback);
+  };
+}
+
+function getPauseSnapshot() {
+  try {
+    return window.localStorage.getItem(PAUSE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 export default function HeroSection() {
-  const heroContainerRef = useRef(null);
-
-  // Synchronized State Machine Counter
-  // Even steps (0, 2, 4...) -> Image
-  // Odd steps (1, 3, 5...)  -> Video
-  const [step, setStep] = useState(0);
-  const [isExitingText, setIsExitingText] = useState(false);
-
-  // Visibility & Viewport Performance Tracking
-  const [isTabActive, setIsTabActive] = useState(true);
+  const heroRef = useRef(null);
+  const videoRef = useRef(null);
+  const [videoIdx, setVideoIdx] = useState(0);
+  const [canLoadVideo, setCanLoadVideo] = useState(false);
   const [isInViewport, setIsInViewport] = useState(true);
+  const [isTabActive, setIsTabActive] = useState(true);
+  const [videoReady, setVideoReady] = useState(false);
 
-  // Video Refs & Timestamp Memory System (Keep mounted in memory without restarting)
-  const videoRefs = useRef([]);
-  const videoTimestamps = useRef(HERO_VIDEOS.map(() => 0));
+  const userPaused = useSyncExternalStore(subscribePause, getPauseSnapshot, () => false);
 
-  // Compute Active Slide Indices from Step
-  const currentMediaType = step % 2 === 0 ? 'image' : 'video';
-  const currentImageIdx = Math.floor(step / 2) % HERO_IMAGES.length;
-  const currentVideoIdx = Math.floor(step / 2) % HERO_VIDEOS.length;
-  const currentTextIdx = step % HERO_TEXTS.length;
-
-  // Alternating Text Direction:
-  // Step 0 (1st slide) -> 'from-left'
-  // Step 1 (2nd slide) -> 'from-right'
-  // Step 2 (3rd slide) -> 'from-left'
-  // Step 3 (4th slide) -> 'from-right' ...
-  const textDirectionClass = step % 2 === 0 ? 'hero-slide-enter-left' : 'hero-slide-enter-right';
-
-  // ── PRELOAD NEXT MEDIA ASSET ──────────────────────────────────────────────
-  const preloadNextAsset = useCallback((nextStep) => {
-    const nextMediaType = nextStep % 2 === 0 ? 'image' : 'video';
-    if (nextMediaType === 'image') {
-      const nextImageIndex = Math.floor(nextStep / 2) % HERO_IMAGES.length;
-      const img = new window.Image();
-      img.src = HERO_IMAGES[nextImageIndex].src;
-    } else {
-      const nextVideoIndex = Math.floor(nextStep / 2) % HERO_VIDEOS.length;
-      const videoEl = videoRefs.current[nextVideoIndex];
-      if (videoEl && videoEl.readyState < 2) {
-        // Prompt browser to buffer headers & initial frame
-        videoEl.load();
-      }
-    }
-  }, []);
-
-  // ── VIDEO PLAYBACK & MEMORY MANAGEMENT ────────────────────────────────────
+  // Only enable video on desktop (>= 1024px) without reduced-motion or Save-Data
   useEffect(() => {
-    const shouldPlayVideo = currentMediaType === 'video' && isTabActive && isInViewport;
+    const evaluateEligibility = () => {
+      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const saveData = Boolean(
+        navigator.connection && navigator.connection.saveData === true
+      );
+      setCanLoadVideo(isDesktop && !reducedMotion && !saveData);
+    };
 
-    HERO_VIDEOS.forEach((_, idx) => {
-      const videoEl = videoRefs.current[idx];
-      if (!videoEl) return;
-
-      if (idx === currentVideoIdx && shouldPlayVideo) {
-        // Restore timestamp memory so video does NOT restart from 0
-        const savedTime = videoTimestamps.current[idx];
-        if (savedTime > 0 && Math.abs(videoEl.currentTime - savedTime) > 0.5) {
-          try {
-            videoEl.currentTime = savedTime;
-          } catch (_) { }
-        }
-
-        videoEl.playbackRate = 0.85;
-        const playPromise = videoEl.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Browser autoplay policy caught smoothly
-          });
-        }
-      } else {
-        // Inactive video: save timestamp and pause immediately to halt decoding
-        if (!videoEl.paused) {
-          videoTimestamps.current[idx] = videoEl.currentTime;
-          videoEl.pause();
-        }
-      }
-    });
-  }, [currentMediaType, currentVideoIdx, isTabActive, isInViewport]);
-
-  // Periodic Timestamp Sync for Active Video
-  useEffect(() => {
-    if (currentMediaType !== 'video') return;
-
-    const syncInterval = setInterval(() => {
-      const activeVideoEl = videoRefs.current[currentVideoIdx];
-      if (activeVideoEl && !activeVideoEl.paused) {
-        videoTimestamps.current[currentVideoIdx] = activeVideoEl.currentTime;
-      }
-    }, 1000);
-
-    return () => clearInterval(syncInterval);
-  }, [currentMediaType, currentVideoIdx]);
-
-  // ── DUAL QUEUE SYNCHRONIZED TIMER ENGINE ──────────────────────────────────
-  useEffect(() => {
-    // Only advance when tab is active and hero is in viewport
-    if (!isTabActive || !isInViewport) return;
-
-    // Trigger preloading 3.5s before the transition
-    const preloadTimer = setTimeout(() => {
-      preloadNextAsset(step + 1);
-    }, SLIDE_DURATION - 3500);
-
-    // Trigger text exit animation 420ms before step transition
-    const exitTimer = setTimeout(() => {
-      setIsExitingText(true);
-    }, SLIDE_DURATION - EXIT_TRANSITION_MS);
-
-    // Advance to next synchronized step after full SLIDE_DURATION
-    const advanceTimer = setTimeout(() => {
-      setStep((prev) => prev + 1);
-      setIsExitingText(false);
-    }, SLIDE_DURATION);
+    evaluateEligibility();
+    const mqlDesktop = window.matchMedia('(min-width: 1024px)');
+    const mqlMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    mqlDesktop.addEventListener('change', evaluateEligibility);
+    mqlMotion.addEventListener('change', evaluateEligibility);
 
     return () => {
-      clearTimeout(preloadTimer);
-      clearTimeout(exitTimer);
-      clearTimeout(advanceTimer);
+      mqlDesktop.removeEventListener('change', evaluateEligibility);
+      mqlMotion.removeEventListener('change', evaluateEligibility);
     };
-  }, [step, isTabActive, isInViewport, preloadNextAsset]);
-
-  // ── TAB VISIBILITY MANAGEMENT ─────────────────────────────────────────────
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        setIsTabActive(false);
-        // Pause all playing videos when tab is hidden
-        videoRefs.current.forEach((el, idx) => {
-          if (el && !el.paused) {
-            videoTimestamps.current[idx] = el.currentTime;
-            el.pause();
-          }
-        });
-      } else {
-        setIsTabActive(true);
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
   }, []);
 
-  // ── INTERSECTION OBSERVER (PAUSE OFFSCREEN) ───────────────────────────────
+  // Pause when off-screen
   useEffect(() => {
-    const container = heroContainerRef.current;
-    if (!container || typeof IntersectionObserver === 'undefined') return;
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          const visible = entry.isIntersecting;
-          setIsInViewport(visible);
-          if (!visible) {
-            // Hero left viewport: pause all video playback immediately
-            videoRefs.current.forEach((el, idx) => {
-              if (el && !el.paused) {
-                videoTimestamps.current[idx] = el.currentTime;
-                el.pause();
-              }
-            });
-          }
-        });
+        entries.forEach((entry) => setIsInViewport(entry.isIntersecting));
       },
       { threshold: 0.15 }
     );
 
-    observer.observe(container);
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const activeText = useMemo(() => HERO_TEXTS[currentTextIdx], [currentTextIdx]);
+  // Pause when tab is hidden
+  useEffect(() => {
+    const onVis = () => setIsTabActive(!document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  const shouldPlay = canLoadVideo && isInViewport && isTabActive && !userPaused;
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    if (shouldPlay) {
+      vid.playbackRate = 0.85;
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => { });
+      }
+    } else if (!vid.paused) {
+      vid.pause();
+    }
+  }, [shouldPlay, videoIdx]);
+
+  // Rotate desktop video every 10s when actively playing
+  useEffect(() => {
+    if (!shouldPlay) return;
+    const timer = setInterval(() => {
+      setVideoReady(false);
+      setVideoIdx((prev) => (prev + 1) % HERO_VIDEOS.length);
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [shouldPlay]);
+
+  const togglePause = () => {
+    try {
+      const next = !userPaused;
+      window.localStorage.setItem(PAUSE_KEY, next ? '1' : '0');
+      window.dispatchEvent(new Event(PAUSE_EVENT));
+    } catch {
+      // localStorage unavailable
+    }
+  };
 
   return (
     <section
-      ref={heroContainerRef}
-      className="hero-section"
+      ref={heroRef}
+      className="hero-campaign"
       aria-label="Hero Introduction"
     >
-      {/* ── BACKGROUND MEDIA SYSTEM (DUAL QUEUE: IMAGES & VIDEOS) ── */}
-      <div
-        className="hero-media-wrapper"
-        aria-hidden="true"
-        onContextMenu={(e) => e.preventDefault()}
-      >
-        <div className="hero-grid-overlay" />
-        <div className="hero-gradient-overlay" />
+      {/* Background media layer: mobile/Save-Data gets only the priority WebP poster */}
+      <div className="hero-campaign-media" aria-hidden="true">
+        <Image
+          src={HERO_POSTER.src}
+          alt={HERO_POSTER.alt}
+          fill
+          priority
+          sizes="100vw"
+          quality={75}
+          className="object-cover object-center"
+        />
 
-        {/* 1. Image Queue (Ken Burns Smooth Zoom) */}
-        {HERO_IMAGES.map((img, idx) => {
-          const isImageActive = currentMediaType === 'image' && currentImageIdx === idx;
-          return (
-            <img
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              className={`hero-bg-image ${isImageActive ? 'is-active' : ''}`}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              draggable="false"
-            />
-          );
-        })}
+        {canLoadVideo && !userPaused ? (
+          <video
+            key={HERO_VIDEOS[videoIdx].src}
+            ref={videoRef}
+            src={HERO_VIDEOS[videoIdx].src}
+            poster={HERO_POSTER.src}
+            title={HERO_VIDEOS[videoIdx].title}
+            className={`hero-campaign-video ${videoReady ? 'is-ready' : ''}`}
+            muted
+            playsInline
+            loop
+            preload="none"
+            onCanPlay={() => setVideoReady(true)}
+            controlsList="nodownload nofullscreen noremoteplayback"
+            disablePictureInPicture
+            disableRemotePlayback
+            tabIndex={-1}
+          />
+        ) : null}
 
-        {/* 2. Video Queue (Persistent Memory, Cinematic Subtle Scale) */}
-        {HERO_VIDEOS.map((vid, idx) => {
-          const isVideoActive = currentMediaType === 'video' && currentVideoIdx === idx;
-          return (
-            <video
-              key={vid.src}
-              ref={(el) => { videoRefs.current[idx] = el; }}
-              src={vid.src}
-              poster={vid.poster}
-              title={vid.title}
-              className={`hero-bg-video ${isVideoActive ? 'is-active' : ''}`}
-              muted
-              playsInline
-              loop
-              preload="auto"
-              controlsList="nodownload nofullscreen noremoteplayback"
-              disablePictureInPicture
-              disableRemotePlayback
-              tabIndex={-1}
-              onContextMenu={(e) => e.preventDefault()}
-            />
-          );
-        })}
+        <div className="hero-campaign-scrim" />
       </div>
 
-      {/* ── HERO CONTENT LAYER WITH BILATERAL ASYMMETRICAL CHOREOGRAPHY ── */}
-      <div className="section-inner hero-inner">
-        <div className="hero-slide-wrapper">
-          {/* Centered Compliance / Governance Badge Tag throughout all slides */}
-          <div
-            key={`badge-${step}`}
-            className={`hero-badge-pill hero-badge-centered hero-anim-item hero-anim-badge ${
-              isExitingText ? 'hero-slide-exiting' : ''
-            }`}
-          >
-            <i className="ti ti-sparkles" aria-hidden="true" />
-            <span>{activeText.badge}</span>
-          </div>
-
-          <div
-            key={step}
-            className={`hero-bilateral-layout ${textDirectionClass} ${
-              isExitingText ? 'hero-slide-exiting' : ''
-            }`}
-          >
-            {/* 1. Hero Text Heading & Trust Certifications (Heading Side) */}
-            <div className="hero-heading-block hero-anim-item hero-anim-heading">
-              <h1 className="hero-title-main">
-                {activeText.title}{' '}
-                <span className="hero-highlight-gradient">{activeText.highlight}</span>
-              </h1>
-              <p className="hero-subtitle">
-                {activeText.sub}
-              </p>
-
-              {/* Trust Credentials & Accreditations Chips (Returned to Heading side) */}
-              <div className="hero-trust-chips">
-                {activeText.chips.map((chip, cIdx) => (
-                  <div key={cIdx} className="hero-trust-chip">
-                    <i className={chip.icon} aria-hidden="true" />
-                    <span>{chip.text}</span>
-                  </div>
-                ))}
-              </div>
+      {/* Foreground campaign content */}
+      <div className="hero-campaign-inner max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <div className="lg:col-span-8">
+            <div className="hero-campaign-chips mb-6" aria-label="Core Accreditations">
+              {SITE_FACTS.hero.trustChips.map((chip) => (
+                <span key={chip} className="hero-campaign-chip">
+                  {chip}
+                </span>
+              ))}
             </div>
 
-            {/* 2. Action Block (CTA Buttons ONLY on Opposite Side) */}
-            <div className="hero-action-block hero-anim-item hero-anim-actions">
-              <div className="hero-cta-group">
-                <Link href="/contact" className="btn-hero-primary">
-                  <i className="ti ti-mail" aria-hidden="true" />
-                  <span>Get In Touch</span>
-                </Link>
-                <Link href="/services" className="btn-hero-outline">
-                  <i className="ti ti-tools" aria-hidden="true" />
-                  <span>Explore Services</span>
-                </Link>
+            <h1 className="display-campaign text-white mb-5">
+              {SITE_FACTS.hero.headline}
+            </h1>
+
+            <p className="hero-campaign-sub text-white/90 max-w-2xl mb-8">
+              {SITE_FACTS.hero.subheadline}
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <ButtonLink href="/contact" variant="primary" size="lg">
+                <span>Get a Quote</span>
+                <i className="ti ti-arrow-right" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink href="/services" variant="on-dark" size="lg">
+                <span>Explore Services</span>
+              </ButtonLink>
+            </div>
+          </div>
+
+          {/* Balanced statutory & dispatch panel: full card on desktop, compact expandable row on mobile */}
+          <div className="lg:col-span-4">
+            <details className="lg:hidden rounded-md bg-[#0a0f0d]/75 backdrop-blur-md border border-white/15 px-4 py-3 text-white">
+              <summary className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-[#fbbf24] cursor-pointer list-none">
+                <span>Statutory Readiness &bull; PACRA {SITE_FACTS.registrations.pacra.code}</span>
+                <i className="ti ti-chevron-down" aria-hidden="true" />
+              </summary>
+              <div className="pt-3 mt-3 border-t border-white/15 grid grid-cols-2 gap-3 text-xs font-mono uppercase tracking-[0.1em] text-white/90">
+                <div>
+                  <span className="text-white/65 block">Head Office</span>
+                  <span>Lusaka HQ</span>
+                </div>
+                <div>
+                  <span className="text-white/65 block">Regional</span>
+                  <span>Muchinga</span>
+                </div>
+              </div>
+            </details>
+
+            <div className="hidden lg:block p-6 rounded-md bg-[#0a0f0d]/75 backdrop-blur-md border border-white/15 space-y-4">
+              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-[#fbbf24]">
+                <span>Statutory Readiness</span>
+                <span>{SITE_FACTS.registrations.pacra.code}</span>
+              </div>
+              <p className="text-sm text-white/85 leading-relaxed">
+                100% Zambian-owned contractor cleared for public-sector tenders, Defence procurement, and nationwide industrial logistics.
+              </p>
+              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/15 text-xs font-mono uppercase tracking-[0.12em] text-white/90">
+                <div>
+                  <span className="text-white/65 block">Head Office</span>
+                  <span>Lusaka HQ</span>
+                </div>
+                <div>
+                  <span className="text-white/65 block">Regional</span>
+                  <span>Muchinga</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Scroll Down Indicator */}
-        <a
-          href="#stats-overview"
-          className="hero-scroll-indicator"
-          aria-label="Scroll to explore Maktub Engineering"
-        >
-          <span>Scroll for More</span>
-          <i className="ti ti-chevron-down" aria-hidden="true" />
-        </a>
       </div>
     </section>
   );

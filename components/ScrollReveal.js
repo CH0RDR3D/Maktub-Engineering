@@ -36,30 +36,63 @@ export default function ScrollReveal() {
     const elements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, [data-target]');
     if (!elements.length) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let userPaused = false;
+    try {
+      userPaused = window.localStorage.getItem('maktub_pause_animations') === '1';
+    } catch {
+      userPaused = false;
+    }
+
+    const revealElement = (el) => {
+      el.classList.add('visible');
+      if (el.hasAttribute('data-target')) {
+        animateCounter(el);
+      }
+      el.querySelectorAll('[data-target]').forEach((counter) => {
+        animateCounter(counter);
+      });
+    };
+
+    if (reducedMotion || userPaused || typeof IntersectionObserver === 'undefined') {
+      elements.forEach(revealElement);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-
-            // Find counters inside or on the element itself
-            if (entry.target.hasAttribute('data-target')) {
-              animateCounter(entry.target);
-            }
-            entry.target.querySelectorAll('[data-target]').forEach((counter) => {
-              animateCounter(counter);
-            });
-
+            revealElement(entry.target);
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
     );
 
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        revealElement(el);
+      } else {
+        observer.observe(el);
+      }
+    });
 
-    return () => observer.disconnect();
+    // Failsafe: ensure no content ever remains faded if observer does not fire
+    const failsafeTimer = setTimeout(() => {
+      elements.forEach((el) => {
+        if (!el.classList.contains('visible')) {
+          revealElement(el);
+        }
+      });
+    }, 1500);
+
+    return () => {
+      clearTimeout(failsafeTimer);
+      observer.disconnect();
+    };
   }, [pathname]);
 
   return null;

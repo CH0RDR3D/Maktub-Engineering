@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg-equip" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E1411"/>
+      <stop offset="55%" stop-color="#12285A"/>
+      <stop offset="100%" stop-color="#1B4192"/>
+    </linearGradient>
+    <pattern id="diag-equip" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="32" stroke="#FBBF24" stroke-opacity="0.12" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg-equip)"/>
+  <rect width="1200" height="800" fill="url(#diag-equip)"/>
+  <circle cx="260" cy="220" r="220" fill="#2563EB" fill-opacity="0.2"/>
+  <rect x="640" y="380" width="460" height="280" rx="8" fill="#0A0F0D" fill-opacity="0.38"/>
+</svg>

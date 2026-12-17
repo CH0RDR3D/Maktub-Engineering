@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'framer-motion';
+import MediaFrame from '../MediaFrame';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -62,34 +62,25 @@ const sectors = [
 
 export default function GreenCollections() {
   return (
-    <section className="py-24 sm:py-32 px-6 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-[#141c18]/15 dark:border-white/10">
+    <section className="py-16 sm:py-20 lg:py-24 px-6 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-[#141c18]/15 dark:border-white/10">
       {/* Section header */}
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: '-80px' }}
-        className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-6"
-      >
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-6">
         <div className="space-y-3">
-          <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#141c18]/50 dark:text-white/40">
-            [ 02 / SOLUTION SECTORS ]
-          </span>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light uppercase tracking-tight text-[#141c18] dark:text-white font-editorial-display">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#141c18] dark:text-white font-heading">
             Clean Energy{' '}
-            <span className="italic font-editorial-heading text-[#059669] dark:text-emerald-400">
+            <span className="italic font-light font-editorial-heading text-[#d4891a] dark:text-[#fbbf24]">
               Sectors
             </span>
           </h2>
         </div>
         <a
           href="#green-solutions-catalog"
-          className="group text-xs font-mono uppercase tracking-[0.22em] text-[#141c18]/60 dark:text-white/50 inline-flex items-center gap-2 hover:text-[#059669] dark:hover:text-emerald-400 transition-colors shrink-0"
+          className="group text-xs font-mono uppercase tracking-[0.18em] text-[#141c18]/75 dark:text-white/75 inline-flex items-center gap-2 hover:text-[#d4891a] dark:hover:text-[#fbbf24] transition-colors shrink-0"
         >
           View all solutions
           <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
         </a>
-      </motion.div>
+      </div>
 
       {/* Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
@@ -108,41 +99,29 @@ export default function GreenCollections() {
               }`}
             >
               {/* Image */}
-              <div className={`relative w-full overflow-hidden ${isFeatured ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes={isFeatured ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 1024px) 100vw, 42vw'}
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                  unoptimized
-                />
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                {/* Tag badge */}
-                <div className="absolute top-4 left-4 z-10">
-                  <span className="inline-block px-3 py-1 text-[10px] font-mono uppercase tracking-[0.2em] bg-white/95 dark:bg-[#141c18]/95 text-[#141c18] dark:text-white border border-[#141c18]/15 dark:border-white/15 backdrop-blur-sm font-semibold">
-                    {item.tag}
-                  </span>
-                </div>
-
-                {/* Index badge */}
-                <div className="absolute top-4 right-4 z-10 text-[11px] font-mono text-white bg-black/60 px-2.5 py-1 backdrop-blur-sm border border-white/20">
+              <MediaFrame
+                src={item.image}
+                alt={item.title}
+                ratio={isFeatured ? '16:9' : '4:3'}
+                sizes={isFeatured ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 1024px) 100vw, 42vw'}
+                badge={item.tag}
+                className="rounded-none border-0"
+              >
+                <div className="absolute top-3 right-3 z-10 text-xs font-mono text-white bg-[#0a0f0d]/75 px-2.5 py-1 rounded-sm border border-white/20">
                   [{item.id}]
                 </div>
-              </div>
+              </MediaFrame>
 
               {/* Content */}
               <div className="flex flex-col flex-1 p-6 lg:p-7 space-y-4">
-                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em]">
-                  <span className="text-[#141c18]/70 dark:text-white/65 font-medium">{item.subtitle}</span>
-                  <span className="text-[#059669] dark:text-emerald-400 font-bold">{item.scale}</span>
+                <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em]">
+                  <span className="text-[#141c18]/75 dark:text-white/75 font-medium">{item.subtitle}</span>
+                  <span className="text-[#d4891a] dark:text-[#fbbf24] font-bold">{item.scale}</span>
                 </div>
 
                 <div className="flex items-start justify-between gap-4">
                   <h3
-                    className={`font-light uppercase tracking-tight text-[#141c18] dark:text-white group-hover:text-[#059669] dark:group-hover:text-emerald-400 transition-colors duration-300 font-editorial-display ${
+                    className={`font-bold uppercase tracking-tight text-[#141c18] dark:text-white group-hover:text-[#d4891a] dark:group-hover:text-[#fbbf24] transition-colors duration-300 font-heading ${
                       isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
                     }`}
                   >

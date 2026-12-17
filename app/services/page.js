@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import CategoryCardCarousel from '../../components/CategoryCardCarousel';
+import ServiceCategoryGrid from '../../components/ServiceCategoryGrid';
+import SectionBackdrop from '../../components/SectionBackdrop';
+import SunriseBackdrop from '../../components/SunriseBackdrop';
 
 export const metadata = {
   title: 'Services & Solutions',
@@ -33,12 +36,10 @@ export default function ServicesPage() {
   return (
     <div className="services-page-container">
       {/* 1. PAGE HEADER */}
-      <section className="page-hero-header">
-        <div className="page-hero-bg" aria-hidden="true" />
-        <div className="section-inner page-hero-inner">
-          <div className="page-hero-badge reveal">
-            <span className="font-mono">[ 01 / SCOPE &amp; CAPABILITIES ]</span>
-          </div>
+      <section className="page-hero-header overflow-hidden">
+        <SunriseBackdrop variant='dawn' />
+        <SectionBackdrop src="/resources/equipment2.webp" tone="adaptive" priority={true} />
+        <div className="relative z-10 section-inner page-hero-inner">
           <h1 className="page-hero-title reveal">
             Engineering Excellence &amp; <span>Dependable Supplies</span>
           </h1>
@@ -48,13 +49,26 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 2. CATEGORIES OVERVIEW GRID */}
+      {/* 2. INTERACTIVE SERVICE-CATEGORY GRID WITH POPUPS */}
+      <section className="relative overflow-hidden section-padding border-b border-[#141c18]/15 dark:border-white/15">
+        <SunriseBackdrop variant="skyline" />
+        <div className="relative z-10 section-inner">
+          <div className="section-header-center reveal">
+            <h2 className="section-title">
+              Browse <span>Service Categories</span>
+            </h2>
+            <p className="section-subtitle">
+              Filter by division and select any service card to view technical scope, accreditations, and quote options.
+            </p>
+          </div>
+          <ServiceCategoryGrid showFilters={true} showGreenTile={true} />
+        </div>
+      </section>
+
+      {/* 3. CATEGORIES OVERVIEW GRID */}
       <section className="section-padding">
         <div className="section-inner">
           <div className="section-header-center reveal">
-            <span className="section-badge">
-              [ 02 / CORE DIVISIONS ]
-            </span>
             <h2 className="section-title">
               Our <span>Three Core Divisions</span>
             </h2>
@@ -71,7 +85,6 @@ export default function ServicesPage() {
                   <div className="category-badge-icon !mb-0">
                     <i className="ti ti-building-arch" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ DIV 01 ]</span>
                 </div>
                 <h3 className="category-card-title">Civil Engineering</h3>
                 <p className="category-card-desc">
@@ -99,7 +112,6 @@ export default function ServicesPage() {
                   <div className="category-badge-icon !mb-0">
                     <i className="ti ti-crane" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ DIV 02 ]</span>
                 </div>
                 <h3 className="category-card-title">Equipment Supplies</h3>
                 <p className="category-card-desc">
@@ -127,7 +139,6 @@ export default function ServicesPage() {
                   <div className="category-badge-icon !mb-0">
                     <i className="ti ti-shopping-bag" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ DIV 03 ]</span>
                 </div>
                 <h3 className="category-card-title">General Supplies</h3>
                 <p className="category-card-desc">
@@ -155,9 +166,6 @@ export default function ServicesPage() {
       <section id="services-section-civil" className="section-padding section-alt-bg service-block-scroll">
         <div className="section-inner">
           <div className="section-header-left reveal">
-            <span className="section-badge">
-              [ 03 / CIVIL INFRASTRUCTURE ]
-            </span>
             <h2 className="section-title">
               Civil Engineering &amp; <span>Construction</span>
             </h2>
@@ -184,7 +192,7 @@ export default function ServicesPage() {
                   <div className="service-icon-bubble !mb-0">
                     <i className="ti ti-building-community" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ SPEC 01 ]</span>
+                  <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#141c18]/65 dark:text-white/65">[ SPEC 01 ]</span>
                 </div>
                 <h3 className="service-card-title">Building Construction</h3>
                 <p className="service-card-text">
@@ -215,7 +223,7 @@ export default function ServicesPage() {
                   <div className="service-icon-bubble !mb-0">
                     <i className="ti ti-road" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ SPEC 02 ]</span>
+                  <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#141c18]/65 dark:text-white/65">[ SPEC 02 ]</span>
                 </div>
                 <h3 className="service-card-title">Road &amp; Bridge Works</h3>
                 <p className="service-card-text">
@@ -246,7 +254,7 @@ export default function ServicesPage() {
                   <div className="service-icon-bubble !mb-0">
                     <i className="ti ti-tool" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ SPEC 03 ]</span>
+                  <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#141c18]/65 dark:text-white/65">[ SPEC 03 ]</span>
                 </div>
                 <h3 className="service-card-title">Maintenance &amp; Renovation</h3>
                 <p className="service-card-text">
@@ -267,9 +275,6 @@ export default function ServicesPage() {
       <section id="services-section-equipment" className="section-padding service-block-scroll">
         <div className="section-inner">
           <div className="section-header-left reveal">
-            <span className="section-badge">
-              [ 04 / INDUSTRIAL MACHINERY ]
-            </span>
             <h2 className="section-title">
               Equipment Supplies &amp; <span>Technical Servicing</span>
             </h2>
@@ -296,7 +301,7 @@ export default function ServicesPage() {
                   <div className="service-icon-bubble !mb-0">
                     <i className="ti ti-tractor" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ SPEC 04 ]</span>
+                  <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#141c18]/65 dark:text-white/65">[ SPEC 04 ]</span>
                 </div>
                 <h3 className="service-card-title">Machinery Procurement</h3>
                 <p className="service-card-text">
@@ -327,7 +332,7 @@ export default function ServicesPage() {
                   <div className="service-icon-bubble !mb-0">
                     <i className="ti ti-settings" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ SPEC 05 ]</span>
+                  <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#141c18]/65 dark:text-white/65">[ SPEC 05 ]</span>
                 </div>
                 <h3 className="service-card-title">Repair &amp; Field Servicing</h3>
                 <p className="service-card-text">
@@ -358,7 +363,7 @@ export default function ServicesPage() {
                   <div className="service-icon-bubble !mb-0">
                     <i className="ti ti-components" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ SPEC 06 ]</span>
+                  <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#141c18]/65 dark:text-white/65">[ SPEC 06 ]</span>
                 </div>
                 <h3 className="service-card-title">Spare Parts Supply</h3>
                 <p className="service-card-text">
@@ -379,9 +384,6 @@ export default function ServicesPage() {
       <section id="services-section-general" className="section-padding section-alt-bg service-block-scroll">
         <div className="section-inner">
           <div className="section-header-left reveal">
-            <span className="section-badge">
-              [ 05 / PROCUREMENT &amp; LOGISTICS ]
-            </span>
             <h2 className="section-title">
               General Supplies &amp; <span>Corporate Logistics</span>
             </h2>
@@ -399,9 +401,8 @@ export default function ServicesPage() {
               <div className="mini-card-body">
                 <div className="flex items-center justify-between mb-2">
                   <div className="mini-card-icon !mb-0"><i className="ti ti-device-laptop" /></div>
-                  <span className="text-[10px] font-mono text-neutral-400">[ CAT 01 ]</span>
                 </div>
-                <h4 className="mini-card-title">Office Equipment &amp; IT</h4>
+                <h3 className="mini-card-title">Office Equipment &amp; IT</h3>
                 <p className="mini-card-text">High-speed multi-function printers, laser copiers, UPS backups, and complete administrative IT deployments.</p>
               </div>
             </div>
@@ -414,9 +415,8 @@ export default function ServicesPage() {
               <div className="mini-card-body">
                 <div className="flex items-center justify-between mb-2">
                   <div className="mini-card-icon !mb-0"><i className="ti ti-file-text" /></div>
-                  <span className="text-[10px] font-mono text-neutral-400">[ CAT 02 ]</span>
                 </div>
-                <h4 className="mini-card-title">Stationery &amp; Consumables</h4>
+                <h3 className="mini-card-title">Stationery &amp; Consumables</h3>
                 <p className="mini-card-text">High-volume paper supplies, toner cartridges, filing systems, and priority delivery supply contracts.</p>
               </div>
             </div>
@@ -429,9 +429,8 @@ export default function ServicesPage() {
               <div className="mini-card-body">
                 <div className="flex items-center justify-between mb-2">
                   <div className="mini-card-icon !mb-0"><i className="ti ti-armchair" /></div>
-                  <span className="text-[10px] font-mono text-neutral-400">[ CAT 03 ]</span>
                 </div>
-                <h4 className="mini-card-title">Office &amp; School Furniture</h4>
+                <h3 className="mini-card-title">Office &amp; School Furniture</h3>
                 <p className="mini-card-text">Ergonomic executive chairs, modular workstations, durable school desks, and laboratory workbenches.</p>
               </div>
             </div>
@@ -444,9 +443,8 @@ export default function ServicesPage() {
               <div className="mini-card-body">
                 <div className="flex items-center justify-between mb-2">
                   <div className="mini-card-icon !mb-0"><i className="ti ti-hard-hat" /></div>
-                  <span className="text-[10px] font-mono text-neutral-400">[ CAT 04 ]</span>
                 </div>
-                <h4 className="mini-card-title">PPE &amp; Safety Equipment</h4>
+                <h3 className="mini-card-title">PPE &amp; Safety Equipment</h3>
                 <p className="mini-card-text">Industrial hard hats, high-visibility vest systems, steel-toe boots, and chemical handling gear meeting EIZ/Labour standards.</p>
               </div>
             </div>
@@ -459,9 +457,8 @@ export default function ServicesPage() {
               <div className="mini-card-body">
                 <div className="flex items-center justify-between mb-2">
                   <div className="mini-card-icon !mb-0"><i className="ti ti-bricks" /></div>
-                  <span className="text-[10px] font-mono text-neutral-400">[ CAT 05 ]</span>
                 </div>
-                <h4 className="mini-card-title">Construction Materials</h4>
+                <h3 className="mini-card-title">Construction Materials</h3>
                 <p className="mini-card-text">High-tensile rebar, premium grade cement, high-purity aggregates, blocks, and timber with direct site drop-off.</p>
               </div>
             </div>
@@ -474,9 +471,8 @@ export default function ServicesPage() {
               <div className="mini-card-body">
                 <div className="flex items-center justify-between mb-2">
                   <div className="mini-card-icon !mb-0"><i className="ti ti-hammer" /></div>
-                  <span className="text-[10px] font-mono text-neutral-400">[ CAT 06 ]</span>
                 </div>
-                <h4 className="mini-card-title">General Hardware &amp; Tools</h4>
+                <h3 className="mini-card-title">General Hardware &amp; Tools</h3>
                 <p className="mini-card-text">Precision toolkits, industrial-grade fasteners, electrical fittings, and heavy-duty workshop power tools.</p>
               </div>
             </div>
@@ -488,9 +484,6 @@ export default function ServicesPage() {
       <section className="section-padding">
         <div className="section-inner">
           <div className="section-header-center reveal">
-            <span className="section-badge green">
-              [ 06 / RESPONSIBILITY &amp; PROTOCOLS ]
-            </span>
             <h2 className="section-title">
               Our <span>Commitment</span> to Safety &amp; Standards
             </h2>
@@ -575,26 +568,24 @@ export default function ServicesPage() {
       </section>
 
       {/* 7. CTA */}
-      <section className="section-padding section-alt-bg">
+      <section data-sticky-hide="true" className="section-padding section-alt-bg">
         <div className="section-inner">
-          <div className="cta-banner-box reveal">
-            <div className="cta-banner-glow" aria-hidden="true" />
-            <div className="cta-banner-text">
-              <span className="section-badge light">[ 07 / ENGAGEMENT ]</span>
-              <h2 className="cta-banner-title">
-                Ready to Discuss Your <span>Project Scope?</span>
+          <div className="rounded-xl bg-[#141c18] text-white border border-white/12 shadow-xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 reveal">
+            <div className="space-y-3 max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white font-heading">
+                Ready to Discuss Your <span className="italic font-light font-editorial-heading text-[#fbbf24]">Project Scope?</span>
               </h2>
-              <p className="cta-banner-sub">
+              <p className="text-base text-white/85">
                 Our estimation and engineering team will provide a tailored quote and timeline for your construction or supply requirements.
               </p>
             </div>
-            <div className="cta-banner-buttons">
-              <Link href="/contact" className="btn-cta-primary">
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <Link href="/contact" className="maktub-btn maktub-btn-primary maktub-btn-lg">
                 <i className="ti ti-mail" aria-hidden="true" />
                 <span>Get a Fast Quote</span>
               </Link>
-              <Link href="/green-energy" className="btn-cta-ghost">
-                <i className="ti ti-leaf" aria-hidden="true" />
+              <Link href="/green-energy" className="maktub-btn maktub-btn-on-dark maktub-btn-lg">
+                <i className="ti ti-leaf text-[#34d399]" aria-hidden="true" />
                 <span>Green Energy Solutions</span>
               </Link>
             </div>

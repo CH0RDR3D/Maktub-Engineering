@@ -1,8 +1,12 @@
 import '../styles.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import StickyQuoteBar from '../components/StickyQuoteBar';
+import QuoteModalHost from '../components/QuoteModalHost';
+import NonBlockingIcons from '../components/NonBlockingIcons';
 import ScrollReveal from '../components/ScrollReveal';
 import InteractiveMesh from '../components/InteractiveMesh';
+import { SITE_FACTS } from '../lib/siteFacts';
 import { Plus_Jakarta_Sans, Outfit, Space_Grotesk } from 'next/font/google';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -74,32 +78,34 @@ export const metadata = {
   }
 };
 
+const lusakaBranch = SITE_FACTS.branches[0];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'GeneralContractor',
-  name: 'Maktub Engineering & General Supply Limited',
-  image: 'https://maktubengineering.com/images/maktub-logo.png',
+  name: SITE_FACTS.companyName,
+  image: `${SITE_FACTS.url}${SITE_FACTS.logo.png}`,
   description: 'Zambian-owned integrated engineering solutions, civil construction, equipment supplies, and solar installations.',
-  telephone: '+260978294747',
-  email: 'info@maktubengineering.com',
-  url: 'https://maktubengineering.com',
+  telephone: SITE_FACTS.contact.primaryPhone,
+  email: SITE_FACTS.contact.email,
+  url: SITE_FACTS.url,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Woodgate House ZSIC, Floor 6, Room 1, Cairo Road',
-    addressLocality: 'Lusaka',
-    addressRegion: 'Lusaka Province',
-    addressCountry: 'ZM'
+    addressLocality: lusakaBranch.city,
+    addressRegion: lusakaBranch.province,
+    addressCountry: lusakaBranch.country
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: -15.4216,
-    longitude: 28.2831
+    latitude: lusakaBranch.geo.latitude,
+    longitude: lusakaBranch.geo.longitude
   },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    opens: '08:00',
-    closes: '17:00'
+    dayOfWeek: SITE_FACTS.contact.officeHours.days,
+    opens: SITE_FACTS.contact.officeHours.opens,
+    closes: SITE_FACTS.contact.officeHours.closes
   }
 };
 
@@ -107,11 +113,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
-        />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         {/* Automatic OS Preference Theme Script */}
         <script
           dangerouslySetInnerHTML={{
@@ -154,6 +156,9 @@ export default function RootLayout({ children }) {
         </main>
         <ScrollReveal />
         <Footer />
+        <StickyQuoteBar />
+        <QuoteModalHost />
+        <NonBlockingIcons />
       </body>
     </html>
   );

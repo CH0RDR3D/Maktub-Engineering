@@ -72,6 +72,7 @@ self.__SERVER_FILES_MANIFEST={
         }
       ],
       "qualities": [
+        65,
         75
       ],
       "unoptimized": false,

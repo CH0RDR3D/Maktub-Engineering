@@ -6,7 +6,7 @@ import GreenProducts from '../../components/green/GreenProducts';
 import GreenShowcaseBanner from '../../components/green/GreenShowcaseBanner';
 import GreenBenefits from '../../components/green/GreenBenefits';
 import GreenNewsletter from '../../components/green/GreenNewsletter';
-import GreenEnergyClientHub from '../../components/GreenEnergyClientHub';
+import GreenEnergyHubDynamic from '../../components/GreenEnergyHubDynamic';
 
 export const metadata = {
   title: 'Green Energy & Sustainable Infrastructure Division',
@@ -51,7 +51,7 @@ export default function GreenEnergyPage() {
 
         {/* 8. INTERACTIVE TECHNICAL SUITE (Tabbed Solar Calculator, 8-Stage Delivery Model, Regulatory & Assessment) */}
         <div className="border-t border-[#141c18]/15 dark:border-white/15">
-          <GreenEnergyClientHub />
+          <GreenEnergyHubDynamic />
         </div>
 
         {/* 9. REGIONAL ENERGY INTELLIGENCE DISPATCH (Newsletter dispatch) */}

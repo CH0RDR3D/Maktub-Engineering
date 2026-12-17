@@ -1,4 +1,8 @@
 import Link from 'next/link';
+import SectionBackdrop from '../../components/SectionBackdrop';
+import DownloadsStrip from '../../components/DownloadsStrip';
+import SunriseBackdrop from '../../components/SunriseBackdrop';
+import { SITE_FACTS } from '../../lib/siteFacts';
 
 export const metadata = {
   title: 'Credentials & Certifications',
@@ -9,7 +13,7 @@ export const metadata = {
 const CREDENTIALS = [
   {
     name: 'PACRA — Patents & Companies Registration Agency',
-    detail: 'Certificate of Incorporation as a Private Company Limited by Shares in Zambia. Reg No. 120200000224. Incorporated 10 January 2020.',
+    detail: `Certificate of Incorporation as a Private Company Limited by Shares in Zambia. Reg No. ${SITE_FACTS.registrations.pacra.code}. Incorporated ${SITE_FACTS.incorporationLabel}.`,
     status: 'Permanent',
     statusType: 'success',
     icon: 'ti ti-building-bank',
@@ -18,7 +22,7 @@ const CREDENTIALS = [
   },
   {
     name: 'Zambia Revenue Authority (ZRA)',
-    detail: 'Taxpayer Identification Number (TPIN: 2558884909). Tax Clearance Certificate valid for public and private procurement. Registered for Turnover Tax and PAYE.',
+    detail: `Taxpayer Identification Number (${SITE_FACTS.registrations.zra.label}). Tax Clearance Certificate valid for public and private procurement. Registered for Turnover Tax and PAYE.`,
     status: 'Valid to Dec 2026',
     statusType: 'success',
     icon: 'ti ti-receipt-tax',
@@ -27,7 +31,7 @@ const CREDENTIALS = [
   },
   {
     name: 'Engineering Institute of Zambia (EIZ)',
-    detail: 'Annual Practicing License 2026. Registered Engineering Organisation (R. Eng. O) authorized for Civil and Electrical/Electronics Engineering (EIZ No. SC22022038667, Class C2).',
+    detail: `Annual Practicing License 2026. Registered Engineering Organisation (R. Eng. O) authorized for Civil and Electrical/Electronics Engineering (EIZ No. ${SITE_FACTS.registrations.eiz.number}, Class ${SITE_FACTS.registrations.eiz.class}).`,
     status: 'Valid 2026',
     statusType: 'success',
     icon: 'ti ti-building-arch',
@@ -36,7 +40,7 @@ const CREDENTIALS = [
   },
   {
     name: 'National Council for Construction (NCC)',
-    detail: 'Grade 5 Category C (General Civil Engineering Works), Grade 6 Category E (General Electrical & Telecoms), Grade 4 Category R (Roads & Earthworks).',
+    detail: `${SITE_FACTS.registrations.ncc.grades[0]} (General Civil Engineering Works), ${SITE_FACTS.registrations.ncc.grades[1]} (General Electrical & Telecoms), ${SITE_FACTS.registrations.ncc.grades[2]} (Roads & Earthworks).`,
     status: 'Valid to Dec 2026',
     statusType: 'success',
     icon: 'ti ti-crane',
@@ -45,7 +49,7 @@ const CREDENTIALS = [
   },
   {
     name: 'Zambia Public Procurement Authority (ZPPA)',
-    detail: 'Registered e-GP Supplier for public sector tenders. CEEC Category 2 (100% Citizen Owned). Registered for building materials, office equipment, and general supplies.',
+    detail: `Registered e-GP Supplier for public sector tenders. ${SITE_FACTS.registrations.zppa.ceec}. Registered for building materials, office equipment, and general supplies.`,
     status: 'Valid to Jun 2026',
     statusType: 'success',
     icon: 'ti ti-briefcase',
@@ -54,7 +58,7 @@ const CREDENTIALS = [
   },
   {
     name: 'Ministry of Defence — Approved Vendor',
-    detail: 'Vendor Identification Number (VIN: MOD/VIN/1238/23). Security cleared to conduct procurement and infrastructure works with the Zambia Ministry of Defence.',
+    detail: `Vendor Identification Number (VIN: ${SITE_FACTS.registrations.mod.vin}). Security cleared to conduct procurement and infrastructure works with the Zambia Ministry of Defence.`,
     status: 'Valid to Dec 2026',
     statusType: 'success',
     icon: 'ti ti-shield',
@@ -63,7 +67,7 @@ const CREDENTIALS = [
   },
   {
     name: 'Workers’ Compensation Fund Control Board',
-    detail: 'Employer Compliance Certificate (Account No. 0004507431091). Registered and compliant with the statutory Workers’ Compensation Act No. 10 of 1999.',
+    detail: `Employer Compliance Certificate (Account No. ${SITE_FACTS.registrations.workersComp.accountNo}). Registered and compliant with the statutory Workers’ Compensation Act No. 10 of 1999.`,
     status: 'Active / Registered',
     statusType: 'info',
     icon: 'ti ti-shield-heart',
@@ -72,7 +76,7 @@ const CREDENTIALS = [
   },
   {
     name: 'NAPSA — National Pension Scheme Authority',
-    detail: 'Employer Account No. 5603132. Compliance Certificate No. CFC88496A17608718767461299. Ensuring full statutory pension contributions for all company personnel.',
+    detail: `Employer Account No. ${SITE_FACTS.registrations.napsa.accountNo}. Compliance Certificate No. ${SITE_FACTS.registrations.napsa.certificateNo}. Ensuring full statutory pension contributions for all company personnel.`,
     status: 'Valid & Compliant',
     statusType: 'info',
     icon: 'ti ti-users',
@@ -85,12 +89,9 @@ export default function CredentialsPage() {
   return (
     <div className="credentials-page-container">
       {/* 1. PAGE HEADER */}
-      <section className="page-hero-header">
-        <div className="page-hero-bg" aria-hidden="true" />
-        <div className="section-inner page-hero-inner">
-          <div className="page-hero-badge reveal">
-            <span className="font-mono">[ 01 / REGULATORY AUDIT ]</span>
-          </div>
+      <section className="page-hero-header overflow-hidden">
+        <SunriseBackdrop variant='sunrise' tone="adaptive" priority={true} />
+        <div className="relative z-10 section-inner page-hero-inner">
           <h1 className="page-hero-title reveal">
             Registered &amp; <span>Fully Compliant</span>
           </h1>
@@ -104,9 +105,6 @@ export default function CredentialsPage() {
       <section className="section-padding">
         <div className="section-inner">
           <div className="section-header-center reveal">
-            <span className="section-badge">
-              [ 02 / STATUTORY ACCREDITATIONS ]
-            </span>
             <h2 className="section-title">
               Official <span>Certifications &amp; Licenses</span>
             </h2>
@@ -123,7 +121,6 @@ export default function CredentialsPage() {
                     <div className="credential-icon-bubble">
                       <i className={cred.icon} aria-hidden="true" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400">[ REG 0{idx + 1} ]</span>
                   </div>
                   <span className={`credential-status-tag ${cred.statusType}`}>
                     <i className="ti ti-circle-check" aria-hidden="true" />
@@ -143,7 +140,7 @@ export default function CredentialsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="credential-doc-link"
-                      aria-label={`Open ${cred.name} document`}
+                      title={`Open ${cred.name} document`}
                     >
                       <i className="ti ti-file-type-pdf" aria-hidden="true" />
                       <span>{cred.pdfLabel || 'View Document'}</span>
@@ -162,29 +159,41 @@ export default function CredentialsPage() {
         </div>
       </section>
 
+      {/* 2b. TENDER DOWNLOADS & CHECKLIST */}
+      <section className="relative overflow-hidden section-padding border-t border-[#141c18]/15 dark:border-white/15">
+        <SunriseBackdrop variant="embers" fade="right" />
+        <div className="relative z-10 section-inner">
+          <div className="section-header-center reveal">
+            <h2 className="section-title">
+              Downloadable <span>Compliance Documents</span>
+            </h2>
+            <p className="section-subtitle">
+              Direct PDF downloads of our company profile, tax clearance, practicing licenses, and statutory certificates.
+            </p>
+          </div>
+          <DownloadsStrip />
+        </div>
+      </section>
+
       {/* 3. VERIFICATION BANNER */}
-      <section className="section-padding section-alt-bg">
+      <section data-sticky-hide="true" className="section-padding section-alt-bg">
         <div className="section-inner">
-          <div className="verification-info-box reveal">
-            <div className="verification-info-icon">
-              <i className="ti ti-building-arch" aria-hidden="true" />
-            </div>
-            <div className="verification-info-text">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-amber-500 mb-2 block">[ 03 / TENDER COMPLIANCE ]</span>
-              <h3 className="verification-title">Need Formal Tender Documentation?</h3>
-              <p className="verification-desc">
+          <div className="rounded-xl bg-[#141c18] text-white border border-white/12 shadow-xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 reveal">
+            <div className="space-y-3 max-w-2xl">
+              <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white font-heading">Need Formal Tender Documentation?</h3>
+              <p className="text-base text-white/85">
                 If your procurement department requires certified true copies of our NCC certificate, EIZ practicing license, ZRA tax clearance, or CEEC citizen-ownership profile for tender evaluation, our compliance office will furnish them immediately.
               </p>
-              <div className="verification-cta-row">
-                <Link href="/contact" className="btn-primary-modern">
-                  <i className="ti ti-mail" aria-hidden="true" />
-                  <span>Request Full Tender Dossier</span>
-                </Link>
-                <a href="tel:+260978294747" className="btn-ghost-modern">
-                  <i className="ti ti-phone" aria-hidden="true" />
-                  <span>Call Compliance Officer</span>
-                </a>
-              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <Link href="/contact" className="maktub-btn maktub-btn-primary maktub-btn-lg">
+                <i className="ti ti-mail" aria-hidden="true" />
+                <span>Request Full Tender Dossier</span>
+              </Link>
+              <a href={`tel:${SITE_FACTS.contact.primaryPhone}`} className="maktub-btn maktub-btn-on-dark maktub-btn-lg">
+                <i className="ti ti-phone" aria-hidden="true" />
+                <span>Call Compliance Officer</span>
+              </a>
             </div>
           </div>
         </div>

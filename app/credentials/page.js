@@ -134,24 +134,10 @@ export default function CredentialsPage() {
                 </div>
 
                 <div className="credential-card-footer">
-                  {cred.pdf ? (
-                    <a
-                      href={cred.pdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="credential-doc-link"
-                      title={`Open ${cred.name} document`}
-                    >
-                      <i className="ti ti-file-type-pdf" aria-hidden="true" />
-                      <span>{cred.pdfLabel || 'View Document'}</span>
-                      <i className="ti ti-external-link external-arrow" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <div className="credential-verified-tag">
-                      <i className="ti ti-check" aria-hidden="true" />
-                      <span>Verified On Record</span>
-                    </div>
-                  )}
+                  <div className="credential-verified-tag">
+                    <i className="ti ti-check" aria-hidden="true" />
+                    <span>Verified On Record &bull; Available on Request</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -159,16 +145,16 @@ export default function CredentialsPage() {
         </div>
       </section>
 
-      {/* 2b. TENDER DOWNLOADS & CHECKLIST */}
+      {/* 2b. TENDER PACK CHECKLIST */}
       <section className="relative overflow-hidden section-padding border-t border-[#141c18]/15 dark:border-white/15">
         <SunriseBackdrop variant="embers" fade="right" />
         <div className="relative z-10 section-inner">
           <div className="section-header-center reveal">
             <h2 className="section-title">
-              Downloadable <span>Compliance Documents</span>
+              Tender Pack <span>Checklist</span>
             </h2>
             <p className="section-subtitle">
-              Direct PDF downloads of our company profile, tax clearance, practicing licenses, and statutory certificates.
+              Standard statutory documentation furnished upon request for tender submissions and vendor onboarding.
             </p>
           </div>
           <DownloadsStrip />

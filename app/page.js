@@ -5,7 +5,6 @@ import DivisionTiles from '../components/DivisionTiles';
 import ServiceCategoryGrid from '../components/ServiceCategoryGrid';
 import MediaFrame from '../components/MediaFrame';
 import CoverageMap from '../components/CoverageMap';
-import DownloadsStrip from '../components/DownloadsStrip';
 import SelectedProjects from '../components/SelectedProjects';
 import { getSiteStats, SITE_FACTS } from '../lib/siteFacts';
 import SunriseBackdrop from '../components/SunriseBackdrop';
@@ -274,24 +273,6 @@ export default function HomePage() {
               </p>
             </div>
             <CoverageMap compact />
-          </div>
-
-          <div className="pt-12 border-t border-[#141c18]/15 dark:border-white/15">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-              <div className="space-y-2">
-                <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-tight text-[#141c18] dark:text-white font-heading">
-                  Procurement &amp; Compliance Downloads
-                </h2>
-              </div>
-              <Link
-                href="/credentials"
-                className="text-xs font-mono uppercase tracking-[0.2em] text-[#141c18] dark:text-white hover:text-[#d4891a] dark:hover:text-[#fbbf24] inline-flex items-center gap-2"
-              >
-                <span>All 8 Accreditations</span>
-                <i className="ti ti-arrow-right" aria-hidden="true" />
-              </Link>
-            </div>
-            <DownloadsStrip compact />
           </div>
         </div>
       </section>
